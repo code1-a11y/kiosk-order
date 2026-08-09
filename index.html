@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiosk Game Demo V9.3</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage-shell">
+  <div class="kiosk-device">
+
+    <!-- HOME -->
+    <section id="screenHome" class="screen active">
+      <div class="home-layout">
+        <header class="topbar">
+          <div class="brand-block">
+            <button class="brand-mark secret-trigger" id="brandTriggerHome">M</button>
+            <div>
+              <div class="brand-title" data-i18n="brandTitle">自助點餐</div>
+              <div class="brand-sub">SELF ORDER KIOSK</div>
+            </div>
+          </div>
+          <div class="top-actions">
+            <div class="menu-mode-badge" id="homeMenuMode">早餐模式</div>
+            <button class="mini-btn" id="langToggleHome">EN</button>
+          </div>
+        </header>
+
+        <section class="home-promo-wrap attract">
+          <div class="promo-image-panel">
+            <img src="media/promo-spiderman.jpg" alt="Promotional display artwork" class="promo-image">
+            <div class="promo-image-overlay">
+              <span class="game-only-chip" data-i18n="demoPromo">遊戲展示優惠</span>
+              <strong data-i18n="promoNotOfficial">圖片只作遊戲展示，並非官方落單頁</strong>
+            </div>
+          </div>
+          <div class="promo-side-panel">
+            <button class="coupon-btn surprise-btn" id="surpriseOfferBtn" data-i18n="surpriseOffer">🎁 睇下有冇驚喜優惠</button>
+            <div class="hero-note">
+              <small data-i18n="welcome">歡迎光臨</small>
+              <strong id="servicePromptText" data-i18n="tapToStart">請選擇堂食或外賣</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="eco-strip">
+          <span class="eco-icon">🌱</span>
+          <div>
+            <strong data-i18n="ecoTitle">支持環保</strong>
+            <small data-i18n="ecoDesc">按需要索取餐具、珍惜食物，減少浪費。</small>
+          </div>
+        </section>
+
+        <section class="marquee">
+          <div class="marquee-track">
+            <span id="breakfastTicker">早餐模式：11:30 前供應早餐遊戲餐牌</span><b>•</b>
+            <span data-i18n="marqueeFun">不定時會有遊戲優惠驚喜</span><b>•</b>
+            <span data-i18n="marqueeEco">支持環保，按需要索取餐具</span><b>•</b>
+            <span data-i18n="marqueeNoPay">純遊戲展示，不會真正付款</span><b>•</b>
+          </div>
+        </section>
+
+        <section class="service-panel">
+          <div class="section-head center">
+            <span class="section-chip" data-i18n="startOrder">開始點餐</span>
+            <h2 data-i18n="chooseService">請選擇用餐方式</h2>
+          </div>
+
+          <div class="service-grid">
+            <button class="service-card" data-service="dinein">
+              <div class="service-icon">🍽</div>
+              <h3 data-i18n="dineIn">堂食</h3>
+              <p data-i18n="dineInDesc">在餐廳內享用</p>
+              <span class="service-arrow">→</span>
+            </button>
+
+            <button class="service-card" data-service="takeaway">
+              <div class="service-icon">🛍</div>
+              <h3 data-i18n="takeAway">外賣</h3>
+              <p data-i18n="takeAwayDesc">帶走餐點</p>
+              <span class="service-arrow">→</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="screenMenu" class="screen">
+      <div class="menu-layout">
+        <header class="topbar compact-top">
+          <div class="top-left-group">
+            <div class="brand-block compact">
+              <button class="brand-mark small secret-trigger" id="brandTriggerMenu">M</button>
+              <div>
+                <div class="brand-title small" data-i18n="brandTitle">自助點餐</div>
+                <div class="brand-sub">SELF ORDER KIOSK</div>
+              </div>
+            </div>
+            <div class="service-badge">
+              <small data-i18n="serviceType">用餐方式</small>
+              <strong id="serviceBadgeText">外賣</strong>
+            </div>
+          </div>
+
+          <div class="top-actions">
+            <div class="menu-mode-badge" id="menuModeBadge">早餐模式</div>
+            <button class="mini-btn" id="soundToggleBtn">🔊</button>
+            <button class="mini-btn" id="langToggleMenu">EN</button>
+            <button class="mini-btn home-mini-btn" id="restartBtn" data-i18n="home">首頁</button>
+          </div>
+        </header>
+
+        <div class="flow-strip">
+          <div class="flow-step active"><span>1</span><small data-i18n="flowService">方式</small></div>
+          <div class="flow-step active"><span>2</span><small data-i18n="flowMenu">餐牌</small></div>
+          <div class="flow-step"><span>3</span><small data-i18n="flowPayment">模擬確認</small></div>
+          <div class="flow-step"><span>4</span><small data-i18n="flowDone">完成</small></div>
+        </div>
+
+        <section class="menu-ad">
+          <div>
+            <span class="hero-chip" id="menuAdChip">早餐時間</span>
+            <h2 id="menuAdTitle">早晨醒神餐牌</h2>
+            <p id="menuAdDesc">11:30 前只顯示早餐選擇。</p>
+          </div>
+          <button class="coupon-btn surprise-btn" id="surpriseOfferBtnMenu" data-i18n="surpriseOfferShort">🎁 驚喜優惠</button>
+        </section>
+        <div class="game-disclaimer-bar"><strong data-i18n="disclaimerShort">遊戲／展示版｜不會真正付款</strong><span data-i18n="demoPriceNote">所有價錢與加配只屬遊戲示範，不代表任何門市實際售價。</span></div>
+
+        <section class="menu-content">
+          <aside class="category-rail" id="categoryList"></aside>
+
+          <main class="menu-panel">
+            <div class="panel-head">
+              <div>
+                <span class="section-chip" data-i18n="featuredMenu">精選餐牌</span>
+                <h2 id="categoryTitle">本月熱賣</h2>
+              </div>
+              
+            </div>
+
+            <div class="menu-grid visual-mode" id="productGrid"></div>
+
+            <div class="empty-state d-none" id="emptyBox">
+              <div>🔍</div>
+              <h3 data-i18n="notFound">找不到食品</h3>
+            </div>
+          </main>
+        </section>
+
+        <footer class="order-bar">
+          <div class="order-title" id="orderTypeTitle">我的訂單 - 外賣</div>
+          <div class="order-body">
+            <div class="order-list" id="orderList"></div>
+            <div class="summary-box">
+              <div class="summary-line"><span data-i18n="items">總數</span><strong id="itemCount">0</strong></div>
+              <div class="summary-line total"><span data-i18n="total">合計</span><strong id="totalAmount">HK$0.00</strong></div>
+            </div>
+          </div>
+          <div class="order-eco-reminder"><span>🌱</span><small data-i18n="orderEco">支持環保：請按需要取餐具，避免浪費食物。</small></div>
+          <div class="order-actions">
+            <button class="btn-red" id="clearBtn" data-i18n="cancelOrder">取消訂單</button>
+            <button class="btn-green" id="checkoutBtn" data-i18n="goPayment">模擬完成訂單</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- GAME DEMO CONFIRMATION -->
+    <section id="screenPayment" class="screen">
+      <div class="payment-layout">
+        <header class="topbar compact-top">
+          <div class="brand-block compact">
+            <button class="brand-mark small secret-trigger" id="brandTriggerPayment">M</button>
+            <div>
+              <div class="brand-title small" data-i18n="payment">遊戲模擬確認</div>
+              <div class="brand-sub">GAME DEMO · NO REAL PAYMENT</div>
+            </div>
+          </div>
+          <div class="top-actions"><button class="mini-btn" id="langTogglePayment">EN</button></div>
+        </header>
+        <div class="flow-strip">
+          <div class="flow-step active"><span>1</span><small data-i18n="flowService">方式</small></div>
+          <div class="flow-step active"><span>2</span><small data-i18n="flowMenu">餐牌</small></div>
+          <div class="flow-step active"><span>3</span><small data-i18n="flowPayment">模擬確認</small></div>
+          <div class="flow-step"><span>4</span><small data-i18n="flowDone">完成</small></div>
+        </div>
+        <main class="payment-main">
+          <section class="payment-card game-confirm-card">
+            <div class="game-warning">
+              <div class="game-warning-icon">🎮</div>
+              <div>
+                <span class="section-chip" data-i18n="paymentMethod">遊戲提示</span>
+                <h2 data-i18n="choosePayment">不會進行任何真實付款</h2>
+                <p data-i18n="disclaimerLong">本網站是點餐遊戲及介面展示，不是官方落單系統；不會收取任何真實款項，也不會要求信用卡、電子錢包或其他付款資料。</p>
+              </div>
+            </div>
+            <div class="demo-price-note" data-i18n="demoPriceNote">所有價錢與加配只屬遊戲示範，不代表任何門市實際售價。</div>
+            <div class="terminal">
+              <div class="terminal-screen" id="terminalScreen">
+                <strong id="terminalStatus" data-i18n="readyPay">準備完成遊戲訂單</strong>
+                <p id="terminalDesc" data-i18n="pressPay">按下方按鈕只會模擬完成訂單，不會收款，也不會要求任何付款資料。</p>
+              </div>
+              <div class="terminal-actions">
+                <button class="btn-white" id="backToMenuBtn" data-i18n="backMenu">返回餐牌</button>
+                <button class="btn-green pulse" id="payNowBtn" data-i18n="payNow">模擬完成訂單</button>
+              </div>
+            </div>
+          </section>
+          <aside class="receipt-card">
+            <span class="section-chip" data-i18n="orderSummary">訂單摘要</span>
+            <h3 data-i18n="yourOrder">你的遊戲訂單</h3>
+            <div class="receipt-list" id="receiptList"></div>
+            <div class="receipt-total"><span data-i18n="total">遊戲總額</span><strong id="receiptTotal">HK$0.00</strong></div>
+          </aside>
+        </main>
+      </div>
+    </section>
+
+    <!-- PICKUP DISPLAY -->
+    <section id="screenPickup" class="screen pickup-screen">
+      <div class="pickup-display-layout">
+        <header class="pickup-header">
+          <div>
+            <div class="pickup-brand">M</div>
+            <div>
+              <h1 data-i18n="pickupDisplay">取餐顯示屏</h1>
+              <p data-i18n="pickupSub">請留意你的取餐號碼</p>
+            </div>
+          </div>
+          <button class="mini-btn light" id="exitPickupBtn" data-i18n="backHome">返回首頁</button>
+        </header>
+
+        <div class="pickup-carousel">
+          <div class="carousel-status" id="carouselStatus" data-i18n="nowPreparing">準備中</div>
+          <div class="carousel-number" id="carouselNumber">A101</div>
+          <div class="carousel-hint" id="carouselHint" data-i18n="pleaseWait">請稍候</div>
+        </div>
+
+        <div class="pickup-board">
+          <div class="pickup-column">
+            <h2 data-i18n="preparing">準備中</h2>
+            <div class="number-grid" id="preparingNumbers"></div>
+          </div>
+          <div class="pickup-column ready">
+            <h2 data-i18n="ready">請取餐</h2>
+            <div class="number-grid" id="readyNumbers"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUCCESS -->
+    <section id="successScreen" class="success-layer d-none">
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <div class="success-mini">ORDER COMPLETE</div>
+        <h1 data-i18n="thankYou">多謝你的訂單</h1>
+        <p data-i18n="watchPickup">請留意取餐顯示屏。</p>
+
+        <div class="pickup-card">
+          <small data-i18n="pickupNumber">取餐號碼</small>
+          <strong id="pickupNo">A123</strong>
+        </div>
+
+        <div class="paid-line"><span data-i18n="paid">遊戲示範總額：</span><strong id="paidTotal">HK$0.00</strong></div><div class="success-demo-note" data-i18n="disclaimerShort">遊戲／展示版｜不會真正付款</div>
+
+        <div class="success-actions">
+          <button class="btn-white" id="openPickupBtn" data-i18n="openPickupDisplay">查看取餐顯示屏</button>
+          <button class="btn-green" id="newOrderBtn" data-i18n="newOrder">開始新訂單</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IDLE -->
+    <div class="idle-overlay d-none" id="idleOverlay">
+      <div class="idle-box">
+        <div>⏳</div>
+        <h3 data-i18n="idleTitle">長時間未操作</h3>
+        <p data-i18n="idleDesc">系統將自動返回首頁。</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COMBO WIZARD -->
+<div class="modal fade" id="comboModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content combo-modal">
+      <button type="button" class="btn-close close-btn" data-bs-dismiss="modal"></button>
+
+      <div class="wizard-top">
+        <div class="wizard-steps">
+          <div class="wizard-step active" data-step-indicator="1"><span>1</span><small data-i18n="mainItem">主餐</small></div>
+          <div class="wizard-step" data-step-indicator="2"><span>2</span><small data-i18n="side">配菜</small></div>
+          <div class="wizard-step" data-step-indicator="3"><span>3</span><small data-i18n="drink">飲品</small></div>
+          <div class="wizard-step" data-step-indicator="4"><span>4</span><small data-i18n="drinkAdjust">飲品調整</small></div>
+          <div class="wizard-step" data-step-indicator="5"><span>5</span><small data-i18n="confirm">確認</small></div>
+        </div>
+      </div>
+
+      <div class="wizard-body">
+        <section class="wizard-page active" data-wizard-page="1">
+          <span class="section-chip" id="wizardProductTag">精選</span>
+          <div class="wizard-product">
+            <div class="product-art" id="wizardProductArt">🍔</div>
+            <div>
+              <h2 id="wizardProductName">產品名稱</h2>
+              <p id="wizardProductDesc">產品說明</p>
+              <strong id="wizardProductPrice">HK$0.00</strong>
+            </div>
+          </div>
+
+          <div class="wizard-choice">
+            <button class="order-type-card active" data-order-type="single">
+              <strong data-i18n="single">單點</strong>
+              <small data-i18n="singleOnly">只要主餐</small>
+            </button>
+            <button class="order-type-card" data-order-type="combo">
+              <strong data-i18n="combo">套餐</strong>
+              <small data-i18n="comboUpgrade">加 HK$18 選配菜及飲品</small>
+            </button>
+          </div>
+          <div class="main-adjust-wrap" id="mainAdjustWrap">
+            <div class="main-adjust-title" data-i18n="mainAdjust">主餐調整</div>
+            <div class="main-adjust-grid">
+              <button type="button" class="adjust-chip active" data-main-adjust="normal" data-i18n="normalBuild">正常</button>
+              <button type="button" class="adjust-chip" data-main-adjust="noCheese" data-i18n="noCheese">走芝士</button>
+              <button type="button" class="adjust-chip" data-main-adjust="noSauce" data-i18n="noSauce">走醬</button>
+              <button type="button" class="adjust-chip" data-main-adjust="noCheeseNoSauce" data-i18n="noCheeseNoSauce">走芝士＋走醬</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="wizard-page" data-wizard-page="2">
+          <span class="section-chip" data-i18n="chooseSide">選擇配菜</span>
+          <h2 data-i18n="whichSide">你想配哪款配菜？</h2>
+          <div class="option-grid" id="sideOptions"></div>
+        </section>
+
+        <section class="wizard-page" data-wizard-page="3">
+          <span class="section-chip" data-i18n="chooseDrink">選擇飲品</span>
+          <h2 data-i18n="whichDrink">你想配哪款飲品？</h2>
+          <div class="option-grid" id="drinkOptions"></div>
+        </section>
+
+        <section class="wizard-page" data-wizard-page="4">
+          <span class="section-chip" data-i18n="drinkAdjust">飲品調整</span>
+          <h2 data-i18n="customizeDrink">調整飲品大小、冰量及甜度</h2>
+
+          <div class="customize-block" id="drinkSizeGroup">
+            <div class="customize-title" data-i18n="drinkSize">飲品大小</div>
+            <div class="option-grid compact-options" id="drinkSizeOptions"></div>
+          </div>
+
+          <div class="customize-block" id="iceGroup">
+            <div class="customize-title" data-i18n="chooseIce">選擇冰量</div>
+            <div class="option-grid compact-options" id="iceOptions"></div>
+          </div>
+
+          <div class="customize-block" id="sugarGroup">
+            <div class="customize-title" data-i18n="sweetness">甜度</div>
+            <div class="option-grid compact-options" id="sugarOptions"></div>
+          </div>
+
+          <div class="customize-empty d-none" id="noDrinkAdjust" data-i18n="noDrinkAdjust">此飲品不需要額外調整。</div>
+        </section>
+
+        <section class="wizard-page" data-wizard-page="5">
+          <span class="section-chip" data-i18n="confirmSelection">確認選擇</span>
+          <h2 data-i18n="reviewSelection">請確認你的餐點</h2>
+
+          <div class="confirm-card">
+            <div class="confirm-row"><span data-i18n="mainItem">主餐</span><strong id="confirmMain"></strong></div>
+            <div class="confirm-row combo-only"><span data-i18n="side">配菜</span><strong id="confirmSide"></strong></div>
+            <div class="confirm-row combo-only"><span data-i18n="drink">飲品</span><strong id="confirmDrink"></strong></div>
+            <div class="confirm-row drink-adjust-row" id="confirmSizeRow"><span data-i18n="drinkSize">飲品大小</span><strong id="confirmDrinkSize"></strong></div>
+            <div class="confirm-row drink-adjust-row" id="confirmIceRow"><span data-i18n="ice">冰量</span><strong id="confirmIce"></strong></div>
+            <div class="confirm-row drink-adjust-row" id="confirmSugarRow"><span data-i18n="sweetness">甜度</span><strong id="confirmSugar"></strong></div>
+            <div class="confirm-row main-adjust-confirm" id="confirmMainAdjustRow"><span data-i18n="mainAdjust">主餐調整</span><strong id="confirmMainAdjust"></strong></div>
+            <div class="confirm-row"><span data-i18n="priceEach">單價</span><strong id="confirmUnitPrice"></strong></div>
+          </div>
+
+          <div id="toyChoiceRow" class="toy-choice-row" style="display:none">
+            <label data-i18n="toyChoice">開心樂園餐贈品</label>
+            <select id="toyChoiceSelect" class="toy-choice-select">
+              <option value="toyBag" data-i18n="toyBag">蜘蛛俠迷你背囊掛飾（隨機）</option>
+              <option value="toyBook" data-i18n="toyBook">神秘故事圖書</option>
+            </select>
+          </div>
+
+          <div class="qty-row">
+            <span data-i18n="quantity">數量</span>
+            <div class="qty-box">
+              <button id="qtyMinus">−</button>
+              <strong id="qtyValue">1</strong>
+              <button id="qtyPlus">＋</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="wizard-actions">
+        <button class="btn-white" id="wizardBackBtn" data-i18n="back">返回</button>
+        <button class="btn-green" id="wizardNextBtn" data-i18n="next">下一步</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- SURPRISE OFFER / FREE GAME DRAW -->
+<div class="modal fade" id="offerModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content offer-modal">
+      <button type="button" class="btn-close close-btn" data-bs-dismiss="modal"></button>
+      <div class="offer-body">
+        <div class="offer-gift-icon" id="offerIcon">🎁</div>
+        <span class="section-chip" data-i18n="gameOffer">遊戲驚喜優惠</span>
+        <h2 id="offerTitle">有驚喜！</h2>
+        <p id="offerDesc">這是免費遊戲優惠，不涉及真實金錢或獎品。</p>
+
+        <div id="offerPreDraw">
+          <div class="offer-notice" data-i18n="offerNotice">不需要付款、不需要個人資料；接受後立即免費抽一次。</div>
+          <button class="btn-green wide" id="drawOfferBtn" data-i18n="drawNow">立即免費抽</button>
+        </div>
+
+        <div id="offerResult" class="d-none">
+          <div class="offer-result-card">
+            <small data-i18n="youGot">你抽到</small>
+            <strong id="offerResultName">送細薯</strong>
+            <p id="offerResultDetail"></p>
+          </div>
+          <button class="btn-green wide" id="useOfferBtn" data-i18n="useNow">即時使用</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PIN -->
+<div class="modal fade" id="adminPinModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content admin-modal">
+      <div class="admin-box">
+        <span class="section-chip" data-i18n="admin">管理員入口</span>
+        <h2 data-i18n="enterPin">請輸入管理密碼</h2>
+        <input id="adminPinInput" class="admin-input" type="password" inputmode="numeric" maxlength="12" placeholder="PIN">
+        <div class="admin-actions">
+          <button class="btn-white" data-bs-dismiss="modal" data-i18n="cancel">取消</button>
+          <button class="btn-green" id="adminPinSubmit" data-i18n="confirm">確認</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="modal fade" id="adminPanelModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content admin-modal">
+      <div class="admin-panel">
+        <div class="admin-head">
+          <div>
+            <span class="section-chip" data-i18n="adminPanel">管理員面板</span>
+            <h2 data-i18n="systemSettings">系統設定</h2>
+          </div>
+          <button class="mini-btn" data-bs-dismiss="modal" data-i18n="close">關閉</button>
+        </div>
+
+        <div class="admin-grid">
+          <div class="admin-card">
+            <label data-i18n="idleSeconds">無操作回首頁秒數</label>
+            <input id="idleRange" type="range" min="15" max="180" step="5">
+            <strong><span id="idleValueLabel">60</span>s</strong>
+          </div>
+
+          <div class="admin-card">
+            <label data-i18n="soundSetting">音效</label>
+            <button class="btn-white wide" id="adminSoundBtn">🔊 ON</button>
+          </div>
+
+          <div class="admin-card">
+            <label data-i18n="changePin">更改管理密碼</label>
+            <input class="admin-input compact-input" id="newAdminPin" type="password" maxlength="12" data-i18n-placeholder="newPin" placeholder="新 PIN">
+            <input class="admin-input compact-input" id="confirmAdminPin" type="password" maxlength="12" data-i18n-placeholder="confirmPin" placeholder="再次輸入新 PIN">
+            <small class="admin-note" data-i18n="pinLocalNote">密碼只儲存在此瀏覽器。</small>
+          </div>
+
+          <div class="admin-card">
+            <label data-i18n="stats">模擬統計</label>
+            <div class="stat-row"><span data-i18n="orders">完成訂單</span><strong id="statOrders">0</strong></div>
+            <div class="stat-row"><span data-i18n="revenue">累積金額</span><strong id="statRevenue">HK$0.00</strong></div>
+          </div>
+
+          <div class="admin-card">
+            <label data-i18n="tools">系統工具</label>
+            <button class="btn-white wide" id="clearStatsBtn" data-i18n="clearStats">清除統計</button>
+            <button class="btn-white wide" id="clearPickupBtn" data-i18n="clearPickup">清除取餐號碼</button>
+            <button class="btn-white wide" id="forceHomeBtn" data-i18n="forceHome">強制回首頁</button>
+          </div>
+
+          <div class="admin-card">
+            <label data-i18n="hiddenEntry">隱藏入口</label>
+            <p data-i18n="hiddenEntryDesc">連按左上角品牌按鈕 5 次。</p>
+          </div>
+        </div>
+
+        <div class="admin-save">
+          <button class="btn-green" id="saveAdminBtn" data-i18n="save">儲存設定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+  <div id="liveToast" class="toast kiosk-toast border-0">
+    <div class="toast-body text-center fw-bold" id="toastText">OK</div>
+  </div>
+</div>
+
+<script src="bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
